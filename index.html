@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Kelana Moto: Lepak KL (Modular)</title>
+  <link rel="stylesheet" href="./css/style.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div id="canvas-wrap"></div>
+
+  <!-- HUD Atas -->
+  <div class="hud-top">
+    <div class="minimap-wrap">
+      <canvas id="minimap" width="140" height="140"></canvas>
+    </div>
+
+    <div class="top-center">
+      <div class="glass route-bar">
+        <div><span class="badge">E1</span><span id="loc-name">Bukit Bintang → KLCC</span></div>
+        <div id="dist-label">2.4 km</div>
+      </div>
+      <div class="glass status-pill" id="weather-toggle" title="Klik tukar masa/cuaca">
+        <span id="time-label">Dusk</span>
+        <span id="clock-label">18:28</span>
+        <span>•</span>
+        <span id="weather-label">Light rain</span>
+        <span>•</span>
+        <span id="fps-label">60 FPS</span>
+      </div>
+    </div>
+
+    <div>
+      <div class="glass speed-card">
+        <div class="speed-val" id="speed-val">0</div>
+        <div class="speed-meta">
+          <span class="gear" id="gear-val">N</span>
+          <span>km/h</span>
+        </div>
+      </div>
+      <div class="top-actions">
+        <button class="mini-btn" id="btn-audio" title="Bunyi Enjin & Hujan (M)">🔇</button>
+        <button class="mini-btn" id="btn-time" title="Tukar Waktu (T)">🌇</button>
+        <button class="mini-btn active" id="btn-rain" title="Tukar Hujan (R)">🌧️</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="glass" id="toast">Sentuh butang atau tekan W / GAS untuk mula menunggang!</div>
+  <button id="lepak-btn">☕ Lepak di sini (E)</button>
+
+  <!-- HUD Bawah -->
+  <div class="hud-bottom">
+    <div class="ctrl-group">
+      <button class="round-btn active" id="btn-light" title="Lampu Hadapan (L)">💡</button>
+      <button class="round-btn" id="btn-left" title="Belok / Signal Kiri (A)">◀</button>
+      <button class="round-btn warn" id="btn-hazard" title="Hazard (H)">▲</button>
+      <button class="round-btn" id="btn-right" title="Belok / Signal Kanan (D)">▶</button>
+      <button class="pill-btn" id="btn-auto" title="Auto Cruise">Auto</button>
+    </div>
+
+    <div class="pedals">
+      <button class="pedal-brake" id="btn-brake">BREK</button>
+      <button class="pedal-gas" id="btn-gas">GAS</button>
+    </div>
+  </div>
+
+  <div class="hint">PC: W/S Gas/Brek • A/D Belok • M Bunyi • L Lampu • H Hazard • T Waktu • R Hujan • E Lepak</div>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>
